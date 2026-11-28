@@ -1,10 +1,14 @@
 # Changelog
 
-Notable changes to Open Billie are recorded here. The project has not made a
-versioned public release yet; entries under `0.3.0` describe the current
-release candidate and must be reviewed against the tagged source before release.
+Notable changes to Open Billie are recorded here. Each release is a signed tag
+`v<version>` and a GitHub release built by `.github/workflows/release.yml`; see
+[RELEASING.md](RELEASING.md).
 
-## [0.3.0] - Unreleased
+## [Unreleased]
+
+## [0.3.0] - 2026-11-28
+
+The first versioned public release.
 
 ### Added
 
