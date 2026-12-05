@@ -16,7 +16,7 @@ The platform package declares Ansible Core, Podman, and systemd dependencies. Re
     sudo apt-get update
     sudo apt-get install -f
 
-The supported host for this slice is Ubuntu Server 24.04 on arm64 or amd64.
+The supported host is Ubuntu Server 24.04 or 26.04 on arm64 or amd64.
 
 ## `billie check` says the node is not initialized
 

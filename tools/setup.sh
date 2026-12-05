@@ -9,7 +9,7 @@ require() { command -v "$1" >/dev/null 2>&1 || fail "missing prerequisite '$1'. 
 ask() { local prompt="$1" default="${2:-}" value; if [ -n "$default" ]; then read -r -p "$prompt (default: $default): " value; printf '%s' "${value:-$default}"; else read -r -p "$prompt: " value; printf '%s' "$value"; fi; }
 confirm() { local answer; read -r -p "$1 [y/N] " answer; [[ "$answer" == [yY] || "$answer" == [yY][eE][sS] ]]; }
 
-printf '\nOpen Billie guided setup\n========================\nThis installs the platform on a prepared Ubuntu 24.04 node over SSH.\nIt does not install Ubuntu or create node/network credentials.\n\n'
+printf '\nOpen Billie guided setup\n========================\nThis installs the platform on a prepared Ubuntu 24.04 or 26.04 node over SSH.\nIt does not install Ubuntu or create node/network credentials.\n\n'
 for cmd in ssh scp; do require "$cmd"; done
 
 build_default=1

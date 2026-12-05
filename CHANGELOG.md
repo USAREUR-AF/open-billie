@@ -6,6 +6,11 @@ Notable changes to Open Billie are recorded here. Each release is a signed tag
 
 ## [Unreleased]
 
+### Added
+
+- Ubuntu Server 26.04 is a supported host, beside 24.04, on amd64 and arm64:
+  the platform playbooks and the SSH installer accept it.
+
 ## [0.3.0] - 2026-11-28
 
 The first versioned public release.

@@ -11,13 +11,13 @@
     netbird_apt_key_fingerprint: "EFE37DF047DF7CCDF1FC54FA83F79AD029778355"   # gitleaks:allow (the fingerprint of a public key)
     netbird_apt_key_holding: /etc/apt/keyrings/netbird-public-key.asc.unverified
   tasks:
-    - name: Require supported Ubuntu 24.04 host
+    - name: Require a supported Ubuntu host (24.04 or 26.04)
       ansible.builtin.assert:
         that:
           - ansible_distribution == 'Ubuntu'
-          - ansible_distribution_version == '24.04'
+          - ansible_distribution_version in ['24.04', '26.04']
           - ansible_architecture in ['aarch64', 'x86_64']
-        fail_msg: Open Billie bootstrap supports Ubuntu 24.04 on arm64 or amd64.
+        fail_msg: Open Billie bootstrap supports Ubuntu 24.04 or 26.04 on arm64 or amd64.
 
     # The earlier Billie bootstrap wrote this same source with an ASCII-armored
     # key path. Replace that managed file before any APT task parses sources;
