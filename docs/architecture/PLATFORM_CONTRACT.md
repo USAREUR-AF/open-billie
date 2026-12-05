@@ -3,7 +3,7 @@
 ## First deployment target
 
 - Flow: Billie Modular Golden Path A, self-hosted single node.
-- Host: Ubuntu Server 24.04 on arm64 or amd64.
+- Host: Ubuntu Server 24.04 or 26.04 on arm64 or amd64.
 - Build and delivery: build a versioned Debian package on the workstation, verify release signatures and checksums, transfer over SSH, and install with apt.
 - Node execution: the node runs Ansible locally. The source repository is not cloned onto the node.
 - Container runtime: Podman; no Docker daemon is part of the production contract.
@@ -52,9 +52,9 @@ The implemented platform follows the Billie Modular Golden Path and OctoPod hand
 
 The signed SSH platform installation, bootstrap/init flow, local platform verification, and synthetic OETF translator path have been exercised in development environments. A clean ARM64 Pi deployment with platform 0.2.1 completed platform setup and OETF TCP kid activation; `billie verify` passed and the operator confirmed an OETF publication through an authorized fabric subscriber. The Pi run exercised listener-forward cleanup and active-forward verification. Independent remote health receipt, the GitHub keyless workflow, and a fresh live NetBird enrollment still need separate validation. See the [validation log](../TESTING.md).
 
-Deferred: simultaneous multi-listener kid support, persistent kid storage, fleet management, and Ubuntu 26.04 support. Stateless kid upgrade and rollback are implemented; their upgrade/rollback sequence still needs Pi acceptance.
+Deferred: simultaneous multi-listener kid support, persistent kid storage, and fleet management. Stateless kid upgrade and rollback are implemented; their upgrade/rollback sequence still needs Pi acceptance.
 
 The OETF example proves that synthetic decode and mapping reach the shared translator contract. The clean platform 0.2.1 TCP run delivered OETF output visible through an authorized fabric subscriber and exercised the listener-forwarding fix. This data publication does not by itself prove independent remote health-topic receipt.
 ## Deferred
 
-The kid bundle lifecycle, listener configuration, runtime activation, package removal, stateless upgrade/rollback, and full platform teardown are implemented for packages with one selected listener at a time. Simultaneous multiple listeners, persistent paths, fleet management, and support for Ubuntu 26.04 are later slices. Zenoh, mTLS, routing, and the bridge are part of the Open Billie platform implementation, not an external prerequisite.
+The kid bundle lifecycle, listener configuration, runtime activation, package removal, stateless upgrade/rollback, and full platform teardown are implemented for packages with one selected listener at a time. Simultaneous multiple listeners, persistent paths, and fleet management are later slices. Zenoh, mTLS, routing, and the bridge are part of the Open Billie platform implementation, not an external prerequisite.

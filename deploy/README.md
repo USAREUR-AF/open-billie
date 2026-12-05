@@ -124,7 +124,7 @@ These tools are not needed to install a published platform release or run the ba
 
 ### Target node prerequisites
 
-- Ubuntu Server 24.04 on supported `amd64` or `arm64` hardware.
+- Ubuntu Server 24.04 or 26.04 on supported `amd64` or `arm64` hardware.
 - SSH server, systemd, `apt`, network access to Ubuntu package repositories, and a reachable sensor-facing interface.
 - A user account with key-based SSH and non-interactive `sudo`.
 - If Billie must join NetBird, a valid management URL and a one-time setup key from the network administrator. Existing connected NetBird peers are preserved; enrollment material is not required when already connected.

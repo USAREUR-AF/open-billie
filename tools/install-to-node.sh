@@ -131,8 +131,8 @@ ssh_options=(-o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=yes)
 if [ -n "$known_hosts" ]; then ssh_options+=(-o "UserKnownHostsFile=$known_hosts"); fi
 printf 'Checking SSH and sudo access to %s...\n' "$target"
 ssh "${ssh_options[@]}" "$target" true || die "SSH check failed for $target; confirm host-key trust and key-based login"
-ssh "${ssh_options[@]}" "$target" 'test -r /etc/os-release && . /etc/os-release && [ "$ID" = ubuntu ] && [ "$VERSION_ID" = 24.04 ] && sudo -n true && command -v apt-get >/dev/null && command -v sha256sum >/dev/null' \
-  || die "$target must be Ubuntu 24.04 with non-interactive sudo, apt-get, and sha256sum"
+ssh "${ssh_options[@]}" "$target" 'test -r /etc/os-release && . /etc/os-release && [ "$ID" = ubuntu ] && { [ "$VERSION_ID" = 24.04 ] || [ "$VERSION_ID" = 26.04 ]; } && sudo -n true && command -v apt-get >/dev/null && command -v sha256sum >/dev/null' \
+  || die "$target must be Ubuntu 24.04 or 26.04 with non-interactive sudo, apt-get, and sha256sum"
 
 remote_dir="$(ssh "${ssh_options[@]}" "$target" 'umask 077 && mktemp -d /tmp/open-billie-install.XXXXXXXX')" \
   || die "could not create a private staging directory on $target"
