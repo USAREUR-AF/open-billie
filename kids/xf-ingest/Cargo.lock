@@ -14,7 +14,7 @@ dependencies = [
 [[package]]
 name = "goat-adapters-core"
 version = "0.1.0"
-source = "git+https://github.com/USAREUR-AF/goat-transformers?rev=d57d36118edf296d1f610893025631f97d955ded#d57d36118edf296d1f610893025631f97d955ded"
+source = "git+https://github.com/USAREUR-AF/goat-transformers?rev=1b6f94af7d1dfb94a735fc2c8130a5ef1b87fb72#1b6f94af7d1dfb94a735fc2c8130a5ef1b87fb72"
 dependencies = [
  "goat-transformers",
 ]
@@ -22,7 +22,7 @@ dependencies = [
 [[package]]
 name = "goat-adapters-std"
 version = "0.1.0"
-source = "git+https://github.com/USAREUR-AF/goat-transformers?rev=d57d36118edf296d1f610893025631f97d955ded#d57d36118edf296d1f610893025631f97d955ded"
+source = "git+https://github.com/USAREUR-AF/goat-transformers?rev=1b6f94af7d1dfb94a735fc2c8130a5ef1b87fb72#1b6f94af7d1dfb94a735fc2c8130a5ef1b87fb72"
 dependencies = [
  "goat-adapters-core",
 ]
@@ -30,7 +30,7 @@ dependencies = [
 [[package]]
 name = "goat-transformers"
 version = "0.8.0"
-source = "git+https://github.com/USAREUR-AF/goat-transformers?rev=d57d36118edf296d1f610893025631f97d955ded#d57d36118edf296d1f610893025631f97d955ded"
+source = "git+https://github.com/USAREUR-AF/goat-transformers?rev=1b6f94af7d1dfb94a735fc2c8130a5ef1b87fb72#1b6f94af7d1dfb94a735fc2c8130a5ef1b87fb72"
 
 [[package]]
 name = "itoa"

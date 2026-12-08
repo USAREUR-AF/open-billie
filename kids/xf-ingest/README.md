@@ -76,4 +76,4 @@ python3 ../../tools/sync_goat_transformers_packs.py --target xf-ingest --check
 
 ## Origin and licence
 
-Apache-2.0. The engine, the adapters and the files under `goat-transformers/` come from goat-transformers commit `d57d36118edf296d1f610893025631f97d955ded` (release `xf-pipe-v0.1.1`), Apache-2.0; see `licenses/NOTICE`. The translator client in `src/translator.rs` follows `kids/examples/weather-station-bite`.
+Apache-2.0. The engine, the adapters and the files under `goat-transformers/` come from the repository's one goat-transformers commit, the file `runtime/rust/translator/goat-transformers/COMMIT` (now `1b6f94af7d1dfb94a735fc2c8130a5ef1b87fb72`), Apache-2.0; see `licenses/NOTICE`. The translator client in `src/translator.rs` follows `kids/examples/weather-station-bite`.

@@ -17,11 +17,12 @@ path = "src/main.rs"
 [dependencies]
 # The goat-xf-pipe command line, its transports (UDP, TCP, multicast) and
 # framers, and through them the goat-transformers engine. Standard library
-# only. Pinned to the commit of goat-transformers release xf-pipe-v0.1.1; the
-# pack and model files under goat-transformers/ are copied from the same
-# commit (tools/sync_goat_transformers_packs.py --target xf-ingest).
-goat-adapters-std = { git = "https://github.com/USAREUR-AF/goat-transformers", rev = "d57d36118edf296d1f610893025631f97d955ded" }
-goat-adapters-core = { git = "https://github.com/USAREUR-AF/goat-transformers", rev = "d57d36118edf296d1f610893025631f97d955ded" }
+# only. Pinned to the repository's one goat-transformers commit, the file
+# runtime/rust/translator/goat-transformers/COMMIT; the pack and model files
+# under goat-transformers/ are copied from that commit
+# (tools/sync_goat_transformers_packs.py --target xf-ingest checks both).
+goat-adapters-std = { git = "https://github.com/USAREUR-AF/goat-transformers", rev = "1b6f94af7d1dfb94a735fc2c8130a5ef1b87fb72" }
+goat-adapters-core = { git = "https://github.com/USAREUR-AF/goat-transformers", rev = "1b6f94af7d1dfb94a735fc2c8130a5ef1b87fb72" }
 serde_json = "1"
 
 [profile.release]

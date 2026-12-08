@@ -20,8 +20,8 @@ class GoatTransformersPackTests(unittest.TestCase):
     checkout Cargo makes."""
 
     def test_crate_lockfile_and_embedded_files_name_one_commit(self):
-        revision = SYNC.pinned_revision()
-        self.assertEqual((SYNC.DESTINATION / "COMMIT").read_text(encoding="ascii"), revision + "\n")
+        revision = SYNC.pin()
+        self.assertEqual(SYNC.pinned_revision(), revision)
         lock = (ROOT / "runtime/rust/Cargo.lock").read_text(encoding="utf-8")
         sources = re.findall(r'name = "goat-transformers"\nversion = "[^"]+"\nsource = "([^"]+)"', lock)
         self.assertEqual(
@@ -68,8 +68,8 @@ class XfIngestPackTests(unittest.TestCase):
     the commit itself is `sync_goat_transformers_packs.py --target xf-ingest --check`."""
 
     def test_crate_lockfile_and_copied_files_name_one_commit(self):
-        revision = SYNC.pinned_revision_inline(SYNC.XF_INGEST_MANIFEST, SYNC.XF_INGEST_CRATE)
-        self.assertEqual((SYNC.XF_INGEST_DESTINATION / "COMMIT").read_text(encoding="ascii"), revision + "\n")
+        revision = SYNC.pin()
+        self.assertEqual(SYNC.pinned_revision_inline(SYNC.XF_INGEST_MANIFEST, SYNC.XF_INGEST_CRATE), revision)
         manifest = SYNC.XF_INGEST_MANIFEST.read_text(encoding="utf-8")
         self.assertEqual(set(re.findall(r'rev = "([0-9a-f]{40})"', manifest)), {revision})
         lock = (ROOT / "kids/xf-ingest/Cargo.lock").read_text(encoding="utf-8")
@@ -90,10 +90,28 @@ class XfIngestPackTests(unittest.TestCase):
             for path in SYNC.XF_INGEST_DESTINATION.rglob("*")
             if path.is_file()
         }
-        self.assertEqual(present, set(names) | {"COMMIT", "SHA256SUMS"})
+        self.assertEqual(present, set(names) | {"SHA256SUMS"})
 
     def test_every_module_a_copied_pack_uses_is_copied(self):
         self.assertEqual(SYNC.missing_modules(SYNC.XF_INGEST_DESTINATION), [])
+
+
+class OnePinTests(unittest.TestCase):
+    """The repository pins one goat-transformers commit, in one file."""
+
+    def test_every_cargo_manifest_names_the_pin(self):
+        self.assertEqual(SYNC.pin_problems(SYNC.pin()), [])
+
+    def test_a_manifest_that_names_another_commit_is_reported(self):
+        other = "0" * 40
+        problems = SYNC.pin_problems(other)
+        self.assertEqual(len(problems), 2)
+        self.assertTrue(all("the pin (COMMIT) is 000000000000" in p for p in problems), problems)
+
+    def test_only_the_translator_holds_a_commit_file(self):
+        listed = subprocess.run(["git", "-C", str(ROOT), "ls-files"], check=True, capture_output=True, text=True).stdout
+        commits = sorted(line for line in listed.splitlines() if line.endswith("goat-transformers/COMMIT"))
+        self.assertEqual(commits, ["runtime/rust/translator/goat-transformers/COMMIT"])
 
 
 class UsedModuleTests(unittest.TestCase):

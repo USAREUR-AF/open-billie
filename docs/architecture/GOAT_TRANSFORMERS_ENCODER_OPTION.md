@@ -97,7 +97,7 @@ The translator stays one binary with no file to read at run time: the four model
 
 | Check | Command | Needs |
 |---|---|---|
-| `rev`, `Cargo.lock` and `COMMIT` name one commit; the files match `SHA256SUMS`; no unlisted file is embedded | `python -m unittest discover --start-directory tools --pattern 'test_*.py'` | nothing |
+| `COMMIT` is the repository's one pin: the `rev` of the translator and of `kids/xf-ingest`, and both `Cargo.lock` files, name its commit; the files match `SHA256SUMS`; no unlisted file is embedded | `python -m unittest discover --start-directory tools --pattern 'test_*.py'` | nothing |
 | The copied files equal the files of the pinned commit | `python3 tools/sync_goat_transformers_packs.py --check` | the checkout Cargo makes of the pinned commit |
 
-To move to a newer library commit: change `rev`, run `cargo update -p goat-transformers` in `runtime/rust`, run `python3 tools/sync_goat_transformers_packs.py`, then run the comparison test and update the baseline and this page.
+To move to a newer library commit: write it in `runtime/rust/translator/goat-transformers/COMMIT` and in the `rev` lines of `runtime/rust/translator/Cargo.toml` and `kids/xf-ingest/Cargo.toml`; run `cargo update -p goat-transformers` in `runtime/rust` and `cargo update -p goat-adapters-std -p goat-adapters-core` in `kids/xf-ingest`; run `python3 tools/sync_goat_transformers_packs.py` with and without `--target xf-ingest`; then run both components' comparison tests and update the baseline and this page. `--check` fails while any `rev` differs from `COMMIT`.
