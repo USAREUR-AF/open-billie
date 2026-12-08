@@ -1,6 +1,6 @@
 # ADR 0001: goat-transformers is the only decoder, mapper and encoder; the native encoders are retired and a kid selects packs
 
-Status: Proposed (2026-11-27)
+Status: Accepted (2026-12-08)
 
 ## TL;DR (for a layperson)
 
@@ -29,10 +29,9 @@ format one environment variable away
 
 Three things follow from keeping both.
 
-- **The pins drift.** The translator embeds library files at `9e951e9`, the
-  `xf-ingest` kid at `d57d361`, and the library's main is `5daad57`. A pack
-  fix reaches each copy separately. #43 moves the translator to `1b6f94a` and
-  is open.
+- **The pins drift.** The translator embeds library files at `1b6f94a`
+  (#43), the `xf-ingest` kid at `d57d361`, and the library's main is
+  `dbb005556`. A pack fix reaches each copy separately.
 - **A field the record cannot hold is lost before any encoder sees it.**
   Canonical Track v2 (`schemas/`, `additionalProperties: false`) is the only
   thing a kid may hand the translator. A value with no property there, such
@@ -47,7 +46,7 @@ Three things follow from keeping both.
   other shape: its `mappings/canonical-track-v2.json` is a description, and
   the conversion is the pack.
 
-goat-transformers ADR 0006 (Proposed) makes the library the single home of
+goat-transformers ADR 0006 makes the library the single home of
 every format for the goat family. This record is Open Billie's side of it.
 
 ## Decision
@@ -76,12 +75,19 @@ every format for the goat family. This record is Open Billie's side of it.
    library's shared-model keys for a track, with Canonical Track v2 kept as
    one input pack (`canonical-track-v2`) for kids already built against it.
    A value the shared model holds reaches every output pack that writes it,
-   without a schema change here.
+   without a schema change here. The shared model widens only for a value an
+   output already carries (goat-transformers ADR 0006, decision 8); a kid
+   value no output writes is listed in its pack as not carried.
 5. **One pin.** The repository pins one library commit in one file. The
    translator's and each kid's embedded pack and model files are copies of
    that commit, checked by `tools/sync_goat_transformers_packs.py` and
    `SHA256SUMS`. No embedded file is edited here.
-6. **Deletion follows parity.** Each removal is one pull request. Its test
+6. **Default outputs.** A node publishes three outputs unless its
+   configuration says otherwise: the track stream in the shared model, CoT
+   (`tracks-cot`) and ASTERIX CAT062 (`tracks-cat062`). SAPIENT
+   (`tracks-sapient`) and ISA are opt-in per node. Each output is written by
+   a library pack; turning one on is configuration, not code.
+7. **Deletion follows parity.** Each removal is one pull request. Its test
    runs both paths on the same inputs and compares field by field; a
    difference is recorded as a defect of the removed code, a value the pack
    lists as not carried, or a blocker.
@@ -90,12 +96,12 @@ every format for the goat family. This record is Open Billie's side of it.
 
 | # | Module | Removed | Condition |
 |---|---|---|---|
-| 1 | One pin | the second `COMMIT` file; #43 lands | translator and `xf-ingest` comparison tests pass at the same commit |
+| 1 | One pin | the second `COMMIT` file | translator and `xf-ingest` comparison tests pass at the same commit |
 | 2 | CAT062 | `src/cat062.rs`, `BILLIE_CAT062_ENCODER` | 25 of 25 byte-identical at the new pin; the SAC/SIC code moved to context |
 | 3 | CoT | `src/cot.rs`, `BILLIE_COT_ENCODER` | the `.000` difference accepted in `docs/UPGRADING.md`; identity and stale code moved to context |
 | 4 | Shared-model record | the closed track schema as the only input | a kid can send `radar.rcs_m2` and the CoT and CAT062 outputs carry it |
 | 5 | Kid contract | `mappings/`, `lookups/`, `mapper/` from `kids/_template` and the contract; the OETF example's Python, Rust and TypeScript mappers | the OETF example decodes through a public pack and passes its conformance vectors |
-| 6 | SAPIENT | `src/sapient.rs`, `BILLIE_SAPIENT_ENCODER` | the library writes `object_info`; 719 of 719 fields equal |
+| 6 | SAPIENT | `src/sapient.rs`, `BILLIE_SAPIENT_ENCODER` | the library writes `object_info` (goat-transformers spec 0.58); 719 of 719 fields equal; SAPIENT stays opt-in |
 
 ## What is built and what is not
 
@@ -119,6 +125,12 @@ every format for the goat family. This record is Open Billie's side of it.
   the current contract keep working through the `canonical-track-v2` pack.
 - The OETF example loses its three mappers and gains a pack, which
   makes it a smaller example of the thing a kid author now writes.
+- A kid proposed with its own mapper and value tables is asked to carry a
+  source pack instead before it is merged.
+- Nodes of the private sensor-edge TypeScript workspace move to this runtime
+  (goat-transformers ADR 0006, decision 4). Their vendor radar packs stay in
+  the private overlay and reach the node inside a kid's bundle; nothing of
+  them enters this repository.
 - Encoding time moves to the library's Rust engine in the same process. It is
   not measured on a node.
 
