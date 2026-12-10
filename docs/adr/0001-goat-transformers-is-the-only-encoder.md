@@ -1,6 +1,6 @@
 # ADR 0001: goat-transformers is the only decoder, mapper and encoder; the native encoders are retired and a kid selects packs
 
-Status: Accepted (2026-12-08)
+Status: Proposed (2026-11-27)
 
 ## TL;DR (for a layperson)
 
@@ -55,7 +55,8 @@ every format for the goat family. This record is Open Billie's side of it.
    are deleted, with `BILLIE_COT_ENCODER`, `BILLIE_CAT062_ENCODER`, the
    `native` value and the build without the `goat-transformers` feature.
    `src/sapient.rs` and `BILLIE_SAPIENT_ENCODER` are deleted when the library
-   writes `object_info` and the comparison shows no field different.
+   writes `object_info` (not built in goat-transformers) and the comparison
+   shows no field different.
 2. **Node-owned values stay in the translator, as context.** The scoped track
    identity, the CoT stale time and `how`, the CAT062 SAC and SIC, and the
    SAPIENT node identifier, timestamp and ULIDs are computed here and passed
@@ -75,8 +76,9 @@ every format for the goat family. This record is Open Billie's side of it.
    library's shared-model keys for a track, with Canonical Track v2 kept as
    one input pack (`canonical-track-v2`) for kids already built against it.
    A value the shared model holds reaches every output pack that writes it,
-   without a schema change here. The shared model widens only for a value an
-   output already carries (goat-transformers ADR 0006, decision 8); a kid
+   without a schema change here. The shared model widens only together with
+   an output that writes the value: a new key lands with the first output
+   pack line that writes it (goat-transformers ADR 0006, decision 8). A kid
    value no output writes is listed in its pack as not carried.
 5. **One pin.** The repository pins one library commit in one file. The
    translator's and each kid's embedded pack and model files are copies of
@@ -101,7 +103,7 @@ every format for the goat family. This record is Open Billie's side of it.
 | 3 | CoT | `src/cot.rs`, `BILLIE_COT_ENCODER` | the `.000` difference accepted in `docs/UPGRADING.md`; identity and stale code moved to context |
 | 4 | Shared-model record | the closed track schema as the only input | a kid can send `radar.rcs_m2` and the CoT and CAT062 outputs carry it |
 | 5 | Kid contract | `mappings/`, `lookups/`, `mapper/` from `kids/_template` and the contract; the OETF example's Python, Rust and TypeScript mappers | the OETF example decodes through a public pack and passes its conformance vectors |
-| 6 | SAPIENT | `src/sapient.rs`, `BILLIE_SAPIENT_ENCODER` | the library writes `object_info` (goat-transformers spec 0.58); 719 of 719 fields equal; SAPIENT stays opt-in |
+| 6 | SAPIENT | `src/sapient.rs`, `BILLIE_SAPIENT_ENCODER` | the library writes `object_info` (not built in goat-transformers); 719 of 719 fields equal; SAPIENT stays opt-in |
 
 ## What is built and what is not
 
