@@ -29,9 +29,10 @@ format one environment variable away
 
 Three things follow from keeping both.
 
-- **The pins drift.** The translator embeds library files at `1b6f94a`
-  (#43), the `xf-ingest` kid at `d57d361`, and the library's main is
-  `dbb005556`. A pack fix reaches each copy separately.
+- **A fix can reach one encoder and not the other.** The translator and the
+  `xf-ingest` kid embed library files at one commit, `1b6f94a` (#56), and the
+  library's main is `dbb005556`. A pack fix reaches a node only at a pin
+  move, and an own encoder does not receive it at all.
 - **A field the record cannot hold is lost before any encoder sees it.**
   Canonical Track v2 (`schemas/`, `additionalProperties: false`) is the only
   thing a kid may hand the translator. A value with no property there, such
@@ -98,7 +99,7 @@ every format for the goat family. This record is Open Billie's side of it.
 
 | # | Module | Removed | Condition |
 |---|---|---|---|
-| 1 | One pin | the second `COMMIT` file | translator and `xf-ingest` comparison tests pass at the same commit |
+| 1 | One pin | the second `COMMIT` file | done (#56): the translator and `xf-ingest` pin `1b6f94a` and their comparison tests pass |
 | 2 | CAT062 | `src/cat062.rs`, `BILLIE_CAT062_ENCODER` | 25 of 25 byte-identical at the new pin; the SAC/SIC code moved to context |
 | 3 | CoT | `src/cot.rs`, `BILLIE_COT_ENCODER` | the `.000` difference accepted in `docs/UPGRADING.md`; identity and stale code moved to context |
 | 4 | Shared-model record | the closed track schema as the only input | a kid can send `radar.rcs_m2` and the CoT and CAT062 outputs carry it |
@@ -112,6 +113,7 @@ every format for the goat family. This record is Open Billie's side of it.
 | Library encoder for CoT and CAT062, default in a normal build | Built (#35); not deployed |
 | Library encoder for SAPIENT, selectable | Built; 34 of 719 fields differ |
 | `xf-ingest`: a kid whose whole conversion is packs | Built |
+| One library pin for the translator and `xf-ingest` (module 1) | Built (#56) |
 | Context computation separate from the encoder modules | Not built |
 | A record wider than Canonical Track v2 | Not built |
 | A sensor kid that carries a pack and no mapping | Not built |
