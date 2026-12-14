@@ -1,5 +1,7 @@
 # Open Billie
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/USAREUR-AF/open-billie/badge)](https://scorecard.dev/viewer/?uri=github.com/USAREUR-AF/open-billie)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/open-billie-node-dark.svg">
   <img src="docs/figures/open-billie-node-light.svg" width="760" alt="A kid package for one sensor decodes and maps its data on an Ubuntu Server 24.04 node and hands a track-v2 record over a local Unix socket to the Open Billie platform, whose Rust translator and encoder write CoT, ASTERIX CAT062 or SAPIENT and publish through local Zenoh and an mTLS bridge to the remote fabric.">
