@@ -1,0 +1,87 @@
+{
+  "asterix-cat062": {
+    "bytesIdentical": 25,
+    "differences": [
+      {
+        "cause": "The native encoder refuses a longitude of 180 degrees, a track number above 4095 and an altitude outside -1500 to 150000 ft. The pack writes any value the field holds; longitude 180 is written as 2^25.",
+        "difference": "one path refuses",
+        "example": "refused: out_of_range | encoded",
+        "field": "(outcome)",
+        "inputs": 1
+      }
+    ],
+    "encodedByBoth": 25,
+    "fieldsCompared": 397,
+    "fieldsEqual": 397,
+    "fieldsIdentical": 25,
+    "inputs": 33,
+    "refusedByBoth": 7
+  },
+  "cot": {
+    "bytesIdentical": 28,
+    "bytesIdenticalByArch": {
+      "aarch64": 30
+    },
+    "differences": [
+      {
+        "cause": "The native encoder omits a zero fraction of a second; the library always writes milliseconds. The instant is the same.",
+        "difference": "same value, different text",
+        "example": "2026-01-01T00:03:00Z | 2026-01-01T00:03:00.000Z",
+        "field": "event/@stale",
+        "inputs": 2
+      },
+      {
+        "cause": "The native encoder omits a zero fraction of a second; the library always writes milliseconds. The instant is the same.",
+        "difference": "same value, different text",
+        "example": "2026-01-01T00:00:00Z | 2026-01-01T00:00:00.000Z",
+        "field": "event/@start",
+        "inputs": 2
+      },
+      {
+        "cause": "The native encoder omits a zero fraction of a second; the library always writes milliseconds. The instant is the same.",
+        "difference": "same value, different text",
+        "example": "2026-01-01T00:00:00Z | 2026-01-01T00:00:00.000Z",
+        "field": "event/@time",
+        "inputs": 2
+      }
+    ],
+    "encodedByBoth": 33,
+    "fieldsCompared": 594,
+    "fieldsEqual": 588,
+    "fieldsIdentical": 31,
+    "inputs": 33,
+    "refusedByBoth": 0
+  },
+  "sapient": {
+    "bytesIdentical": 0,
+    "differences": [
+      {
+        "cause": "The native encoder writes one object_info per identifier whose scheme is sapient-object-info, with the constant type rcs_dbsm. The pack does not map the identifiers list to object_info.",
+        "difference": "not written by the library",
+        "example": "\"rcs_dbsm\" | (absent)",
+        "field": "detection_report.object_info[].type",
+        "inputs": 16
+      },
+      {
+        "cause": "The native encoder writes one object_info per identifier whose scheme is sapient-object-info. The pack does not map the identifiers list to object_info.",
+        "difference": "not written by the library",
+        "example": "\"-18.3\" | (absent)",
+        "field": "detection_report.object_info[].value",
+        "inputs": 16
+      },
+      {
+        "cause": "At a whole second the native encoder omits nanos; the library writes the 0 it derives from time_ms (sapient 0.2.0, sec_of and nsec_of). Timestamp.nanos is a proto3 field without presence, so 0 and absent are the same value.",
+        "difference": "written by the library only",
+        "example": "(absent) | 0",
+        "field": "timestamp.nanos",
+        "inputs": 2
+      }
+    ],
+    "encodedByBoth": 33,
+    "fieldsCompared": 719,
+    "fieldsEqual": 685,
+    "fieldsIdentical": 16,
+    "inputs": 33,
+    "refusedByBoth": 0
+  }
+}

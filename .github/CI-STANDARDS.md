@@ -2,7 +2,7 @@
 
 Built: workflows pin external actions to commit SHAs and state their token permissions. Dependabot proposes weekly updates for the configured ecosystems; maintainers review these updates before merging.
 
-Built: the DCO workflow checks every commit introduced by a pull request, including merge commits. Each commit needs a parsed `Signed-off-by: Name <email>` trailer matching its author. An email alias alone does not prove a sign-off. Only Dependabot's own author identity on a pull request opened by Dependabot is exempt. This checks the declaration, not the legal identity of its author.
+Built: the DCO workflow checks every non-merge commit introduced by a pull request, including commits brought in through a merge. It skips merge commits so GitHub's Update branch button can bring a branch up to date. Each checked commit needs a parsed `Signed-off-by: Name <email>` trailer matching its author. An email alias alone does not prove a sign-off. Only Dependabot's own author identity on a pull request opened by Dependabot is exempt. This checks the declaration, not the legal identity of its author.
 
 Create signed, signed-off commits with `git commit -S -s`. To correct your latest commit, use `git commit -S --amend --no-edit -s` with the correct author identity. Review history changes with collaborators before pushing them.
 

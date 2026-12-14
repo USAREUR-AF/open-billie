@@ -77,7 +77,8 @@ fi
 if [ ! -r "$deb_arg" ]; then die "package is missing or unreadable: $deb_arg"; fi
 deb_path="$(cd "$(dirname "$deb_arg")" && pwd)/$(basename "$deb_arg")"
 deb_name="$(basename "$deb_path")"
-if [[ ! "$deb_name" =~ ^billie-platform_([0-9]+\.[0-9]+\.[0-9]+\+[A-Za-z0-9._-]+)_(amd64|arm64)\.deb$ ]]; then
+# A release names its files <version>-<revision>; a build before 0.3.0 named them <version>+<revision>.
+if [[ ! "$deb_name" =~ ^billie-platform_([0-9]+\.[0-9]+\.[0-9]+[+-][A-Za-z0-9._-]+)_(amd64|arm64)\.deb$ ]]; then
   die 'package filename must be billie-platform_<version>_<amd64|arm64>.deb'
 fi
 release_version="${BASH_REMATCH[1]}"
@@ -130,8 +131,8 @@ ssh_options=(-o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=yes)
 if [ -n "$known_hosts" ]; then ssh_options+=(-o "UserKnownHostsFile=$known_hosts"); fi
 printf 'Checking SSH and sudo access to %s...\n' "$target"
 ssh "${ssh_options[@]}" "$target" true || die "SSH check failed for $target; confirm host-key trust and key-based login"
-ssh "${ssh_options[@]}" "$target" 'test -r /etc/os-release && . /etc/os-release && [ "$ID" = ubuntu ] && [ "$VERSION_ID" = 24.04 ] && sudo -n true && command -v apt-get >/dev/null && command -v sha256sum >/dev/null' \
-  || die "$target must be Ubuntu 24.04 with non-interactive sudo, apt-get, and sha256sum"
+ssh "${ssh_options[@]}" "$target" 'test -r /etc/os-release && . /etc/os-release && [ "$ID" = ubuntu ] && { [ "$VERSION_ID" = 24.04 ] || [ "$VERSION_ID" = 26.04 ]; } && sudo -n true && command -v apt-get >/dev/null && command -v sha256sum >/dev/null' \
+  || die "$target must be Ubuntu 24.04 or 26.04 with non-interactive sudo, apt-get, and sha256sum"
 
 remote_dir="$(ssh "${ssh_options[@]}" "$target" 'umask 077 && mktemp -d /tmp/open-billie-install.XXXXXXXX')" \
   || die "could not create a private staging directory on $target"

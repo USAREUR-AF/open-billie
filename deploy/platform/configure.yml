@@ -56,13 +56,13 @@
         group: root
         mode: "0600"
 
-    - name: Require Ubuntu 24.04 for the first platform slice
+    - name: Require a supported Ubuntu host (24.04 or 26.04)
       ansible.builtin.assert:
         that:
           - ansible_distribution == 'Ubuntu'
-          - ansible_distribution_version == '24.04'
+          - ansible_distribution_version in ['24.04', '26.04']
           - ansible_architecture in ['aarch64', 'x86_64']
-        fail_msg: Open Billie 0.2 supports Ubuntu 24.04 on arm64 or amd64.
+        fail_msg: Open Billie supports Ubuntu 24.04 or 26.04 on arm64 or amd64.
 
     - name: Confirm Podman is installed
       ansible.builtin.command:

@@ -105,6 +105,7 @@ install -m 0755 "$ROOT/runtime/rust/target/$TARGET_TRIPLE/release/billie-transla
 install -m 0644 "$ROOT/deploy/VERSION" "$RELEASE_TREE/VERSION"
 install -m 0644 "$ROOT/LICENSE" "$RELEASE_TREE/LICENSE"
 install -m 0644 "$ROOT/THIRD_PARTY_NOTICES.md" "$RELEASE_TREE/THIRD_PARTY_NOTICES.md"
+install -m 0644 "$ROOT/runtime/rust/THIRD_PARTY_CRATES.txt" "$RELEASE_TREE/THIRD_PARTY_CRATES.txt"
 install -m 0644 "$ROOT/NOTICE" "$RELEASE_TREE/NOTICE"
 mkdir -p "$RELEASE_TREE/schemas"
 install -m 0644 "$ROOT/schemas/kid-manifest.schema.json" "$RELEASE_TREE/schemas/kid-manifest.schema.json"
@@ -159,8 +160,11 @@ fi
 POST
 chmod 0755 "$DEBIAN/postinst"
 
-DEB="$DIST/billie-platform_${RELEASE_VERSION}_${DEB_ARCH}.deb"
-TARBALL="$DIST/billie-platform-${RELEASE_VERSION}_${DEB_ARCH}.tar.gz"
+# File names use "-" where the package version has "+": GitHub may rename a release file
+# whose name holds "+", and SHA256SUMS must name the files as published.
+FILE_VERSION="$BASE_VERSION-$GIT_REVISION"
+DEB="$DIST/billie-platform_${FILE_VERSION}_${DEB_ARCH}.deb"
+TARBALL="$DIST/billie-platform-${FILE_VERSION}_${DEB_ARCH}.tar.gz"
 MANIFEST="$DIST/SHA256SUMS-$DEB_ARCH"
 dpkg-deb --build --root-owner-group "$PAYLOAD" "$DEB"
 tar -czf "$TARBALL" -C "$RELEASE_TREE" .

@@ -49,11 +49,12 @@ class Ranges(unittest.TestCase):
                 dco.check("--all", "b" * 40, "person")
             git.assert_not_called()
 
-    def test_all_commits_are_checked_including_merges(self):
+    def test_unsigned_non_merge_commit_fails_and_merge_commits_are_skipped(self):
         with patch.object(dco, "git", side_effect=["c\nd\n", "A\na@example.org\nbody", "B\nb@example.org\nbody"]) as git:
             with patch.object(dco, "signed_off", side_effect=[True, False]):
                 self.assertEqual(dco.check("a" * 40, "b" * 40, "person"), 1)
-            self.assertEqual(git.call_args_list[0].args, ("rev-list", "a" * 40 + ".." + "b" * 40))
+            self.assertEqual(git.call_args_list[0].args,
+                             ("rev-list", "--no-merges", "a" * 40 + ".." + "b" * 40))
 
     def test_bot_email_on_human_pr_is_not_exempt(self):
         info = "dependabot[bot]\n49699333+dependabot[bot]@users.noreply.github.com\nbody"

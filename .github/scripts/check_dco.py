@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Check actual DCO trailers for every commit introduced by a pull request."""
+"""Check DCO trailers on each non-merge commit introduced by a pull request."""
 import os
 import re
 import subprocess
@@ -23,7 +23,7 @@ def check(base, head, opener):
         if not re.fullmatch(r"[0-9a-fA-F]{40}", sha):
             raise ValueError("Both pull request endpoints must be full commit SHAs")
     # Resolve the range before the loop: a Git failure must never become an empty pass.
-    commits = git("rev-list", f"{base}..{head}").splitlines()
+    commits = git("rev-list", "--no-merges", f"{base}..{head}").splitlines()
     failed = []
     for sha in commits:
         name, email, body = git("show", "-s", "--format=%an%n%ae%n%B", sha).split("\n", 2)

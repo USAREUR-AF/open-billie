@@ -13,7 +13,7 @@ the root of this repository).
 
 The following files are adapted from Billie Modular, an earlier project also
 written by U.S. Federal government employees, at revision
-3909b655b1ca2a3bd55406120f0ef471658a6e68 (packages/rps42/decoder) and
+3909b655b1ca2a3bd55406120f0ef471658a6e68 (its TypeScript decoder package) and
 45ce20b7ec4ca5996bcbed20059fb0445eb9bf7f (tsconfig.base.json). They are covered
 by the same terms as the rest of this work:
 
@@ -22,6 +22,18 @@ by the same terms as the rest of this work:
   kids/examples/oetf/packages/oetf/typescript/decoder/index.ts
   kids/examples/oetf/tsconfig.base.json
 
+The files under runtime/rust/translator/goat-transformers/ are copied unchanged
+from goat-transformers (https://github.com/USAREUR-AF/goat-transformers,
+Apache License, Version 2.0) at the commit named in that directory's COMMIT
+file. Its NOTICE file is kept beside them and states the third-party sources
+those definitions were written from.
+
 The OETF wire format, schemas, mappings, lookups, conformance vectors and the
 Python and Rust implementations were written for Open Billie and are not
 derived from those files.
+
+The files under kids/examples/weather-station-bite/schemas/weather-station/
+are the synthetic "weather-station" example dictionary of first-bite
+(https://github.com/USAREUR-AF/first-bite, Apache License 2.0), copied unchanged
+from commit b7bc25898a28bc449dd11bb1876a9645bde43cb3. first-bite's licence and
+notice are in kids/examples/weather-station-bite/licenses/.

@@ -2,6 +2,11 @@
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/USAREUR-AF/open-billie/badge)](https://scorecard.dev/viewer/?uri=github.com/USAREUR-AF/open-billie)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/open-billie-node-dark.svg">
+  <img src="docs/figures/open-billie-node-light.svg" width="760" alt="A kid package for one sensor decodes and maps its data on an Ubuntu Server 24.04 node and hands a track-v2 record over a local Unix socket to the Open Billie platform, whose Rust translator and encoder write CoT, ASTERIX CAT062 or SAPIENT and publish through local Zenoh and an mTLS bridge to the remote fabric.">
+</picture>
+
 Open Billie is a sensor-neutral project intended for open-source distribution for preparing a node, building sensor-specific kid packages, and publishing normalized data through the shared Billie translator and Zenoh path. It follows the single-node provisioning flow from the Billie Modular Golden Path and OctoPod.
 
 Open Billie was written by U.S. Federal government employees. In the U.S. it is not subject to copyright and is in the public domain; in countries where copyright is recognized, it is released under the [Apache License 2.0](LICENSE). See [INTENT.md](INTENT.md). Third-party material remains under its respective license; review [third-party notices](THIRD_PARTY_NOTICES.md) before redistributing built artifacts.
@@ -18,7 +23,7 @@ Read the [provisioning guide](deploy/README.md) before installing. It lists prer
 - **Linux:** Run the Bash workflow from a terminal at the repository root.
 - **macOS:** Run the Bash workflow from a terminal. The wizard builds the Linux platform package in a Docker or Podman Linux container, or installs an existing release. Kid package builds use the same container engine.
 
-The target node is **Ubuntu Server 24.04**, `amd64` or `arm64`, with SSH access and non-interactive `sudo`. The wizard checks the selected release, node architecture, SSH access, and prerequisites before installing. For kid image builds, install Podman or Docker Buildx; cross-architecture builds also need image emulation. The provisioning guide has platform-specific setup details.
+The target node is **Ubuntu Server 24.04 or 26.04**, `amd64` or `arm64`, with SSH access and non-interactive `sudo`. The wizard checks the selected release, node architecture, SSH access, and prerequisites before installing. For kid image builds, install Podman or Docker Buildx; cross-architecture builds also need image emulation. The provisioning guide has platform-specific setup details.
 
 ## Build and deploy a kid
 
@@ -51,10 +56,17 @@ Remove a kid while keeping Billie installed with `sudo billie kid deactivate <id
 
 ## Current status and limits
 
-The platform supports Ubuntu Server 24.04 on `amd64` and `arm64`. The public OETF example has Python, TypeScript, and Rust decoder runtimes with TCP/UDP capabilities; the sensor simulator can exercise a declared listener. A clean ARM64 Pi run on platform 0.2.1 completed platform provisioning, OETF kid installation and TCP activation, and `billie verify`. The kid logged accepted CoT, CAT062, and SAPIENT output; the operator confirmed an OETF publication through an authorized fabric subscriber. The 0.2.1 listener-forwarding fix was exercised on the Pi. Platform 0.3.0 changes the canonical track contract; rebuild v1 kids before upgrading. See the [upgrade guide](docs/UPGRADING.md) and [validation log](docs/TESTING.md) for scope and remaining gaps.
+The platform supports Ubuntu Server 24.04 and 26.04 on `amd64` and `arm64`. The public OETF example has Python, TypeScript, and Rust decoder runtimes with TCP/UDP capabilities; the sensor simulator can exercise a declared listener. A clean ARM64 Pi run on platform 0.2.1 completed platform provisioning, OETF kid installation and TCP activation, and `billie verify`. The kid logged accepted CoT, CAT062, and SAPIENT output; the operator confirmed an OETF publication through an authorized fabric subscriber. The 0.2.1 listener-forwarding fix was exercised on the Pi. Platform 0.3.0 changes the canonical track contract; rebuild v1 kids before upgrading. See the [upgrade guide](docs/UPGRADING.md) and [validation log](docs/TESTING.md) for scope and remaining gaps.
 
 Other open validation includes independent SAPIENT receiver interoperability, fresh live NetBird enrollment, independent remote health receipt, and the published GitHub signing workflow. See the [testing log](docs/TESTING.md) and [project plan](docs/PROJECT_PLAN.md) for evidence and remaining work.
 
 ## Project boundaries
 
 Open Billie core does not include proprietary sensor data or depend on a GitHub package registry for private kid packages. Keep each sensor owner’s decoder, schemas, mappings, lookups, and data in its own controlled source repository. Include only synthetic examples or material whose public provenance and licensing are clear.
+
+Two separate projects run beside Open Billie on the same small computer and are not part of it:
+
+| Project | What it does on the node |
+|---|---|
+| [goatrope](https://github.com/USAREUR-AF/goatrope) | Builds the node into a tap on one Ethernet link (inline or listen), a decode-and-send stage, or a relay. A kid can read what it delivers |
+| [scapegoat](https://github.com/USAREUR-AF/scapegoat) | For a sensor that sends nothing until a C2 system speaks to it first, scapegoat plays that C2 side so the sensor starts sending; a kid then decodes the sensor's output |
