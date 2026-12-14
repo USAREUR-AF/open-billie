@@ -26,5 +26,10 @@
   "engines": {
     "node": ">=20",
     "pnpm": ">=10"
+  },
+  "pnpm": {
+    "overrides": {
+      "spawndamnit>cross-spawn": "7.1.1"
+    }
   }
 }
