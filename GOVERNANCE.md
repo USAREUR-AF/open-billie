@@ -1,19 +1,19 @@
 # Governance
 
-Proposed governance for open-billie, adapted from [goatcore GOVERNANCE.md](https://github.com/USAREUR-AF/goatcore/blob/main/GOVERNANCE.md). Maintainers must confirm this model before merging.
+Open Billie follows the shared goat governance model. This document describes how it applies to this repository. [Goatcore governance](https://github.com/USAREUR-AF/goatcore/blob/main/GOVERNANCE.md)
 
 ## Roles
 
 | Role | Who | What they can do |
 |---|---|---|
-| **Maintainers** | the members of the GitHub team `goat-owners` | administer the repositories, approve and merge pull requests, cut releases, decide project-level questions |
-| **Code owners** | listed in `CODEOWNERS` | review pull requests touching the paths they own; repository protection settings determine enforcement |
+| **Maintainers** | members of the GitHub team `@USAREUR-AF/goat-owners` | administer this repository, approve and merge pull requests, cut releases, and decide project-level questions, subject to their GitHub permissions |
+| **Code owners** | listed in [CODEOWNERS](.github/CODEOWNERS) | review pull requests touching their paths. GitHub repository rules determine which reviews are required |
 | **Contributors** | anyone | open issues and pull requests under [CONTRIBUTING.md](CONTRIBUTING.md) |
 
 ## Decisions
 
 - **Day-to-day technical decisions** are made by the contributor doing the work, subject to pull-request review.
-- **Load-bearing architectural decisions** are recorded as ADRs under `docs/adr/` in `goatcore`, each with a plain-language summary. ADRs are not rewritten; a later ADR supersedes an earlier one and both say so.
+- **Architectural decisions** include a plain-language rationale and record any decision they supersede. Record Open Billie decisions in this repository and link the relevant goatcore decision when the change depends on an architecture shared across projects. [Open Billie architecture](docs/architecture) · [Goatcore decision records](https://github.com/USAREUR-AF/goatcore/tree/main/docs/adr)
 - **Project-level decisions** (licence, scope, governance, releases, new repositories) are made by consensus of the maintainers. Where consensus is not reached after discussion, the maintainers decide by simple majority.
 
 ## Becoming a maintainer
@@ -22,8 +22,8 @@ Sustained, high-quality contribution over several pull requests; demonstrated ju
 
 ## Releases
 
-Releases are tagged from `main` by a maintainer after the release gates pass. Version numbers follow semantic versioning for the released component. Pre-1.0, minor versions may change interfaces; the changelog says so.
+A maintainer tags an eligible commit on `main` with `v<version>`, matching `deploy/VERSION`. The release workflow builds, signs, verifies, and publishes the artifacts. Version numbers follow semantic versioning for the released component. Before 1.0, minor releases may change interfaces. See the [release procedure](RELEASING.md) and [changelog](CHANGELOG.md).
 
 ## Code of conduct
 
-[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) applies in every project space. Reports go to the maintainers through the private channel in [SECURITY.md](SECURITY.md).
+The [Code of Conduct](CODE_OF_CONDUCT.md) describes how to report conduct concerns privately. Follow the [security policy](SECURITY.md) for vulnerability reports.
