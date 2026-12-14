@@ -19,21 +19,28 @@ Read the [provisioning guide](deploy/README.md) before installing. It lists prer
 
 ### Check the tools without a target node
 
-From the repository root, use Python 3.12 with `venv` and a Bash shell.
-Keep the environment outside the checkout so the release checks do not
-scan dependencies. Use a fresh directory for the environment. The
-[CI workflow](.github/workflows/ci.yml) uses the same pinned requirements.
+Install Git and Python 3.12 with `venv`. Run the commands in Bash from the
+root of a clean Git checkout. The tests use `git ls-files`, so a source
+archive won't work.
+
+The release hygiene check scans virtual environments inside the checkout.
+If the provisioning steps already created `.venv` there, use a separate
+clean checkout. Create the test environment in a fresh directory outside
+the checkout. The [CI workflow](.github/workflows/ci.yml) uses the same
+pinned requirements.
 
 ```bash
 python3.12 -m venv ../open-billie-venv
 . ../open-billie-venv/bin/activate
 python -m pip install --requirement requirements-ci.txt
 python -m unittest discover --start-directory tools --pattern 'test_*.py'
+python tools/check_release_hygiene.py
+python tools/check_public_boundary.py
 ```
 
-Look for `OK` at the end of the test summary. The tests exercise the
-workstation tools without connecting to a node. Run `deactivate` to leave
-the virtual environment.
+Look for `OK` in the test summary and a pass message from each release
+check. These commands run without connecting to a node. Run `deactivate`
+to leave the virtual environment.
 
 ### Workstation support
 
