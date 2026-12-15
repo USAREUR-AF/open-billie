@@ -17,6 +17,31 @@ The node runs Billie locally after installation. Keep proprietary sensor protoco
 
 Read the [provisioning guide](deploy/README.md) before installing. It lists prerequisites, Windows/macOS/Linux instructions, credential inputs, wizard prompts, and troubleshooting steps.
 
+### Check the tools without a target node
+
+Install Git and Python 3.12 with `venv`. Run the commands in Bash from the
+root of a clean Git checkout. The tests use `git ls-files`, so a source
+archive won't work.
+
+The release hygiene check scans virtual environments inside the checkout.
+If the provisioning steps already created `.venv` there, use a separate
+clean checkout. Create the test environment in a fresh directory outside
+the checkout. The [CI workflow](.github/workflows/ci.yml) uses the same
+pinned requirements.
+
+```bash
+python3.12 -m venv ../open-billie-venv
+. ../open-billie-venv/bin/activate
+python -m pip install --requirement requirements-ci.txt
+python -m unittest discover --start-directory tools --pattern 'test_*.py'
+python tools/check_release_hygiene.py
+python tools/check_public_boundary.py
+```
+
+Look for `OK` in the test summary and a pass message from each release
+check. These commands run without connecting to a node. Run `deactivate`
+to leave the virtual environment.
+
 ### Workstation support
 
 - **Windows 10/11:** Run the guided workflow from PowerShell; it launches Bash inside Ubuntu 24.04 on WSL 2. Use a normal Ubuntu distribution, not Docker Desktop’s internal WSL distribution. SSH keys and host-key trust must be available to the WSL user running the wizard.
