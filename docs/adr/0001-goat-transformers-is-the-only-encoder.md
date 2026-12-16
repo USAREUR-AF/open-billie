@@ -96,9 +96,11 @@ every format for the goat family. This record is Open Billie's side of it.
    builds spec 0.58 (SAPIENT `object_info`) and the comparison reaches 719 of
    719 fields (module 6). ISA is written by the library's `isa-message` pack.
    A node's outputs are the ones its kid declares under `outputs:` in
-   `billie-kid.yaml`. By default a kid declares every format the node
-   writes, and none is opt-in: `kids/examples/oetf/billie-kid.yaml` declares
-   CoT, CAT062 and SAPIENT, and ISA is declared once its output is built.
+   `billie-kid.yaml`. A kid declares every format the node writes that its
+   tracks can carry; a format it leaves out is named with the reason in its
+   README, as `weather-station-bite` does for CAT062 (the station identifier
+   is text, and CAT062 needs a numeric track number). ISA is declared once
+   its output is built.
 7. **Deletion follows parity.** Each removal is one pull request. Its test
    runs both paths on the same inputs and compares field by field; a
    difference is recorded as a defect of the removed code, a value the pack
