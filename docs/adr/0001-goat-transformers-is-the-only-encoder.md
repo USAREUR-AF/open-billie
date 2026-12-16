@@ -72,7 +72,10 @@ every format for the goat family. This record is Open Billie's side of it.
    A pack for a format that is not public stays outside this repository,
    in the private overlay that pins the library, and reaches a node inside
    the kid's own bundle. `billie mapper generate` emits a pack and its
-   "Not carried" list in place of a mapper plan.
+   "Not carried" list in place of a mapper plan. A kid that judges its
+   input, such as a Remote ID kid that checks for spoofed transmitters,
+   publishes every track with its verdict and the reasons for it and
+   withholds none; dropping a track is the work of the processor tier.
 4. **The record follows the shared model.** The translator accepts the
    library's shared-model keys for a track, with Canonical Track v2 kept as
    one input pack (`canonical-track-v2`) for kids already built against it.
@@ -85,11 +88,13 @@ every format for the goat family. This record is Open Billie's side of it.
    translator's and each kid's embedded pack and model files are copies of
    that commit, checked by `tools/sync_goat_transformers_packs.py` and
    `SHA256SUMS`. No embedded file is edited here.
-6. **Default outputs.** A node publishes three outputs unless its
-   configuration says otherwise: the track stream in the shared model, CoT
-   (`tracks-cot`) and ASTERIX CAT062 (`tracks-cat062`). SAPIENT
-   (`tracks-sapient`) and ISA are opt-in per node. Each output is written by
-   a library pack; turning one on is configuration, not code.
+6. **Every format is written at the node.** A node writes CoT
+   (`tracks-cot`), ASTERIX CAT062 (`tracks-cat062`), SAPIENT
+   (`tracks-sapient`) and ISA itself, as the fielded nodes do today; no
+   rendering moves to the fabric. CoT and CAT062 are written by library
+   packs. SAPIENT stays with the translator's own encoder until the library
+   builds spec 0.58 (SAPIENT `object_info`) and the comparison reaches 719 of
+   719 fields (module 6). ISA is written by the library's `isa-message` pack.
 7. **Deletion follows parity.** Each removal is one pull request. Its test
    runs both paths on the same inputs and compares field by field; a
    difference is recorded as a defect of the removed code, a value the pack
@@ -104,7 +109,7 @@ every format for the goat family. This record is Open Billie's side of it.
 | 3 | CoT | `src/cot.rs`, `BILLIE_COT_ENCODER` | the `.000` difference accepted in `docs/UPGRADING.md`; identity and stale code moved to context |
 | 4 | Shared-model record | the closed track schema as the only input | a kid can send `radar.rcs_m2` and the CoT and CAT062 outputs carry it |
 | 5 | Kid contract | `mappings/`, `lookups/`, `mapper/` from `kids/_template` and the contract; the OETF example's Python, Rust and TypeScript mappers | the OETF example decodes through a public pack and passes its conformance vectors |
-| 6 | SAPIENT | `src/sapient.rs`, `BILLIE_SAPIENT_ENCODER` | the library writes `object_info` (not built in goat-transformers); 719 of 719 fields equal; SAPIENT stays opt-in |
+| 6 | SAPIENT | `src/sapient.rs`, `BILLIE_SAPIENT_ENCODER` | spec 0.58 built in goat-transformers and the library writes `object_info`; 719 of 719 fields equal. Until then the own encoder writes SAPIENT on every node |
 
 ## What is built and what is not
 
@@ -112,12 +117,25 @@ every format for the goat family. This record is Open Billie's side of it.
 |---|---|
 | Library encoder for CoT and CAT062, default in a normal build | Built (#35); not deployed |
 | Library encoder for SAPIENT, selectable | Built; 34 of 719 fields differ |
+| ISA output written by the library's `isa-message` pack | Not built |
 | `xf-ingest`: a kid whose whole conversion is packs | Built |
 | One library pin for the translator and `xf-ingest` (module 1) | Built (#56) |
 | Context computation separate from the encoder modules | Not built |
 | A record wider than Canonical Track v2 | Not built |
 | A sensor kid that carries a pack and no mapping | Not built |
 | `billie mapper generate` emitting a pack | Not built |
+
+## Decisions recorded on 2026-12-16
+
+The maintainers decided these questions, which the decisions above apply.
+
+| Question | Decision | Where it applies |
+|---|---|---|
+| Do the nodes of the private sensor-edge TypeScript workspace move to this runtime? | Yes. They converge on Open Billie; their vendor radar packs live in the library's private overlay | Consequences; goat-transformers ADR 0006, decision 4 |
+| Which formats does a node write itself? | All four: CoT, CAT062, SAPIENT and ISA. The own SAPIENT encoder stays until spec 0.58 reaches 719 of 719 fields | Decision 6; module 6 |
+| How far does the shared model widen now? | Only by keys an output can carry today | Decision 4; goat-transformers ADR 0006, decision 8 |
+| What does a Remote ID kid do with a track it judges spoofed? | Publishes it with its spoof verdict and reasons, like every other track; the processor tier drops | Decision 3 |
+| Is a sensor link captured? | Yes, by default. Turning capture off is an exception a kid declares. No one may read raw captures until the maintainers name the readers | ADR 0002 (#45) |
 
 ## Consequences
 
@@ -135,6 +153,8 @@ every format for the goat family. This record is Open Billie's side of it.
   (goat-transformers ADR 0006, decision 4). Their vendor radar packs stay in
   the private overlay and reach the node inside a kid's bundle; nothing of
   them enters this repository.
+- SAPIENT keeps two encoders, the translator's and the library's, until
+  module 6; a SAPIENT fix is made in both until then.
 - Encoding time moves to the library's Rust engine in the same process. It is
   not measured on a node.
 
