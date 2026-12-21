@@ -1,6 +1,6 @@
 # Build the workspace with its compiler and development dependencies, then
 # copy only compiled workspace packages and shared data into the runtime image.
-FROM docker.io/library/node:22.14.0-bookworm-slim AS build
+FROM docker.io/library/node:26.15.0-bookworm-slim AS build
 
 WORKDIR /app
 RUN corepack enable
@@ -18,7 +18,7 @@ RUN pnpm install --frozen-lockfile \
     && pnpm --filter @open-billie/mappings-oetf build \
     && pnpm --filter @open-billie/oetf-runtime-typescript build
 
-FROM docker.io/library/node:22.14.0-bookworm-slim AS runtime
+FROM docker.io/library/node:26.15.0-bookworm-slim AS runtime
 
 WORKDIR /app
 ENV NODE_ENV=production

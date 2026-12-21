@@ -1,6 +1,6 @@
 # Development image for the synthetic OETF kid. Use a fixed Python patch and
 # Debian release; release bundles still resolve and record the OCI digest.
-FROM docker.io/library/python:3.12.10-slim-bookworm
+FROM docker.io/library/python:3.15.2-slim-bookworm
 
 WORKDIR /app
 COPY licenses/OPEN-BILLIE-LICENSE /licenses/OPEN-BILLIE-LICENSE
